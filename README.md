@@ -5,6 +5,10 @@ Watch the demos online:
 - [Isaac Demos](https://xiangxiao128.github.io/NewtonRepoCollection/documents/demos_isaac.html): 3 groups, 9 videos.
 - [Newton Demos](https://xiangxiao128.github.io/NewtonRepoCollection/documents/demos_newton.html): 5 groups, 13 videos.
 
+Scan the QR code to open Newton Demos:
+
+<a href="https://xiangxiao128.github.io/NewtonRepoCollection/documents/demos_newton.html"><img src="documents/assets/newton-demos-qr.png" alt="QR code for the Newton Demos page" width="240" height="240"></a>
+
 For local viewing, download the repository and open `documents/demos_isaac.html` or `documents/demos_newton.html` in a browser. The links above open the published GitHub Pages site; opening an HTML file in GitHub's repository view displays its source code.
 
 Each subfolder is one demo group. Swipe horizontally or use Previous / Next to browse its videos. The group shares four information rows: Description, Software Version, Source Repository, and Author.
