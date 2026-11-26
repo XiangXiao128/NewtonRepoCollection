@@ -10,16 +10,24 @@
 demo03
 
 ## Description
-<!-- Add a one-sentence description shared by all videos in this group. -->
+A Franka robot retrieves a chef’s knife from a rack, cuts a cucumber on a chopping board, separates the two pieces, and returns the knife to a second rack. The task runs in a furnished kitchen in Isaac Sim 5.1. CPU PhysX simulates the robot, tool contacts, and separated rigid pieces, while custom geometry code slices and caps the cucumber mesh along the blade plane. A Cartesian waypoint controller drives the arm through differential inverse kinematics. Completion is checked from the resulting geometry, knife placement, and hand withdrawal. The supplied scene and scripts support new camera viewpoints and fresh simulation runs, with video and JSON reports as outputs.
 
 ## Software Version
-<!-- Add the software name and version. -->
+NVIDIA Isaac Sim 5.1 (standalone); bundled PhysX. Exact patch / SDK versions were not recorded.
 
 ## Source Repository
-<!-- Add the source repository URL. -->
+https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/cut
 
 ## Author
-<!-- Add the author's name. -->
+| Name | Homepage | Email |
+| --- | --- | --- |
+| Haoran Lu | | |
+| Jinzhong Gu | | |
+| Jiakai Chen | | |
+| Xinyi Cao | | |
+| Yan Shen | | |
+| Hangke Sui | | |
+| Ruihai Wu | | |
 
 ## Author Homepage
 <!-- Add a personal homepage URL. Used as the author's name link when provided. -->
@@ -30,7 +38,4 @@ demo03
 ## Videos
 | Name | Path |
 | --- | --- |
-| isaac06 | isaac06.mp4 |
-| isaac07 | isaac07.mp4 |
-| isaac08 | isaac08.mp4 |
-| isaac09 | isaac09.mp4 |
+| 01 | 01.mp4 |

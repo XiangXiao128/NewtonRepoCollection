@@ -98,45 +98,132 @@
         <div class="video-panel">
           <div class="carousel" id="group-3-videos" tabindex="0" role="region" aria-roledescription="carousel" aria-label="demo03 videos">
           <figure class="slide">
-            <video controls muted loop playsinline autoplay preload="metadata" aria-label="isaac06">
-              <source src="../demos_isaac/demo03/isaac06.mp4" type="video/mp4">
+            <video controls muted loop playsinline autoplay preload="metadata" aria-label="01">
+              <source src="../demos_isaac/demo03/01.mp4" type="video/mp4">
               Your browser does not support embedded video. Use the link below.
             </video>
-            <figcaption>isaac06 · <a href="../demos_isaac/demo03/isaac06.mp4">Open video file</a></figcaption>
-          </figure>
-          <figure class="slide">
-            <video controls muted loop playsinline preload="none" aria-label="isaac07">
-              <source src="../demos_isaac/demo03/isaac07.mp4" type="video/mp4">
-              Your browser does not support embedded video. Use the link below.
-            </video>
-            <figcaption>isaac07 · <a href="../demos_isaac/demo03/isaac07.mp4">Open video file</a></figcaption>
-          </figure>
-          <figure class="slide">
-            <video controls muted loop playsinline preload="none" aria-label="isaac08">
-              <source src="../demos_isaac/demo03/isaac08.mp4" type="video/mp4">
-              Your browser does not support embedded video. Use the link below.
-            </video>
-            <figcaption>isaac08 · <a href="../demos_isaac/demo03/isaac08.mp4">Open video file</a></figcaption>
-          </figure>
-          <figure class="slide">
-            <video controls muted loop playsinline preload="none" aria-label="isaac09">
-              <source src="../demos_isaac/demo03/isaac09.mp4" type="video/mp4">
-              Your browser does not support embedded video. Use the link below.
-            </video>
-            <figcaption>isaac09 · <a href="../demos_isaac/demo03/isaac09.mp4">Open video file</a></figcaption>
+            <figcaption>01 · <a href="../demos_isaac/demo03/01.mp4">Open video file</a></figcaption>
           </figure>
           </div>
           <div class="carousel-controls">
             <button type="button" data-direction="-1" aria-controls="group-3-videos" aria-label="Previous video" disabled>← Previous</button>
-            <span class="slide-count" aria-live="polite" aria-atomic="true">1 / 4</span>
-            <button type="button" data-direction="1" aria-controls="group-3-videos" aria-label="Next video">Next →</button>
+            <span class="slide-count" aria-live="polite" aria-atomic="true">1 / 1</span>
+            <button type="button" data-direction="1" aria-controls="group-3-videos" aria-label="Next video" disabled>Next →</button>
           </div>
         </div>
         <dl class="details">
-        <div class="detail-row"><dt>Description</dt><dd></dd></div>
-        <div class="detail-row"><dt>Software Version</dt><dd></dd></div>
-        <div class="detail-row"><dt>Source Repository</dt><dd></dd></div>
-        <div class="detail-row"><dt>Author</dt><dd></dd></div>
+        <div class="detail-row"><dt>Description</dt><dd>A Franka robot retrieves a chef’s knife from a rack, cuts a cucumber on a chopping board, separates the two pieces, and returns the knife to a second rack. The task runs in a furnished kitchen in Isaac Sim 5.1. CPU PhysX simulates the robot, tool contacts, and separated rigid pieces, while custom geometry code slices and caps the cucumber mesh along the blade plane. A Cartesian waypoint controller drives the arm through differential inverse kinematics. Completion is checked from the resulting geometry, knife placement, and hand withdrawal. The supplied scene and scripts support new camera viewpoints and fresh simulation runs, with video and JSON reports as outputs.</dd></div>
+        <div class="detail-row"><dt>Software Version</dt><dd>NVIDIA Isaac Sim 5.1 (standalone); bundled PhysX. Exact patch / SDK versions were not recorded.</dd></div>
+        <div class="detail-row"><dt>Source Repository</dt><dd><a href="https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/cut">https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/cut</a></dd></div>
+        <div class="detail-row"><dt>Author</dt><dd>Haoran Lu, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="demo-group" aria-labelledby="group-4-title">
+      <h2 id="group-4-title">demo04</h2>
+      <div class="demo-layout">
+        <div class="video-panel">
+          <div class="carousel" id="group-4-videos" tabindex="0" role="region" aria-roledescription="carousel" aria-label="demo04 videos">
+          <figure class="slide">
+            <video controls muted loop playsinline autoplay preload="metadata" aria-label="01">
+              <source src="../demos_isaac/demo04/01.mp4" type="video/mp4">
+              Your browser does not support embedded video. Use the link below.
+            </video>
+            <figcaption>01 · <a href="../demos_isaac/demo04/01.mp4">Open video file</a></figcaption>
+          </figure>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" data-direction="-1" aria-controls="group-4-videos" aria-label="Previous video" disabled>← Previous</button>
+            <span class="slide-count" aria-live="polite" aria-atomic="true">1 / 1</span>
+            <button type="button" data-direction="1" aria-controls="group-4-videos" aria-label="Next video" disabled>Next →</button>
+          </div>
+        </div>
+        <dl class="details">
+        <div class="detail-row"><dt>Description</dt><dd>A Franka robot fitted with a flat scraper shapes a sand bed on a desk in a furnished study. The native task moves granular material along straight strokes to carve a target letter, then inspects the remaining sand and can repair incomplete strokes. Isaac Sim 5.1 supplies the robot, scene, and rendering, while PhysX PBD simulates the sand particles with GPU dynamics. Task completion is measured from the observed sand-height map against the target shape. The package also includes a separate, two-stroke presentation replay: it reconstructs a continuous sand surface from saved particle-density data and replays recorded robot motion, allowing camera changes without rerunning the granular simulation.</dd></div>
+        <div class="detail-row"><dt>Software Version</dt><dd>NVIDIA Isaac Sim 5.1 (standalone); bundled PhysX. Presentation replay uses a 24 fps timeline.</dd></div>
+        <div class="detail-row"><dt>Source Repository</dt><dd><a href="https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/sand">https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/sand</a></dd></div>
+        <div class="detail-row"><dt>Author</dt><dd>Haoran Lu, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="demo-group" aria-labelledby="group-5-title">
+      <h2 id="group-5-title">demo05</h2>
+      <div class="demo-layout">
+        <div class="video-panel">
+          <div class="carousel" id="group-5-videos" tabindex="0" role="region" aria-roledescription="carousel" aria-label="demo05 videos">
+          <figure class="slide">
+            <video controls muted loop playsinline autoplay preload="metadata" aria-label="01">
+              <source src="../demos_isaac/demo05/01.mp4" type="video/mp4">
+              Your browser does not support embedded video. Use the link below.
+            </video>
+            <figcaption>01 · <a href="../demos_isaac/demo05/01.mp4">Open video file</a></figcaption>
+          </figure>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" data-direction="-1" aria-controls="group-5-videos" aria-label="Previous video" disabled>← Previous</button>
+            <span class="slide-count" aria-live="polite" aria-atomic="true">1 / 1</span>
+            <button type="button" data-direction="1" aria-controls="group-5-videos" aria-label="Next video" disabled>Next →</button>
+          </div>
+        </div>
+        <dl class="details">
+        <div class="detail-row"><dt>Description</dt><dd>A Franka robot reshapes a rope into a target letter through repeated pick-and-place actions on a table in a furnished living room. The rope is represented by 27 rigid capsule links connected by constrained joints, with CPU PhysX computing gravity, contact, friction, and chain motion in Isaac Sim 5.1. A scripted planner searches candidate grasp points and destinations using a simplified chain-drag model, then replans from the observed rope after each action. The robot executes these actions through differential inverse kinematics. Success requires the released rope to settle near the tabletop and match the target shape within a defined geometric tolerance. The scripts support camera changes, different letters, and controlled initial-state variation.</dd></div>
+        <div class="detail-row"><dt>Software Version</dt><dd>NVIDIA Isaac Sim 5.1 (standalone); bundled PhysX. Exact patch / SDK versions were not recorded.</dd></div>
+        <div class="detail-row"><dt>Source Repository</dt><dd><a href="https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/rope">https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/rope</a></dd></div>
+        <div class="detail-row"><dt>Author</dt><dd>Shutian Zheng, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="demo-group" aria-labelledby="group-6-title">
+      <h2 id="group-6-title">demo06</h2>
+      <div class="demo-layout">
+        <div class="video-panel">
+          <div class="carousel" id="group-6-videos" tabindex="0" role="region" aria-roledescription="carousel" aria-label="demo06 videos">
+          <figure class="slide">
+            <video controls muted loop playsinline autoplay preload="metadata" aria-label="01">
+              <source src="../demos_isaac/demo06/01.mp4" type="video/mp4">
+              Your browser does not support embedded video. Use the link below.
+            </video>
+            <figcaption>01 · <a href="../demos_isaac/demo06/01.mp4">Open video file</a></figcaption>
+          </figure>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" data-direction="-1" aria-controls="group-6-videos" aria-label="Previous video" disabled>← Previous</button>
+            <span class="slide-count" aria-live="polite" aria-atomic="true">1 / 1</span>
+            <button type="button" data-direction="1" aria-controls="group-6-videos" aria-label="Next video" disabled>Next →</button>
+          </div>
+        </div>
+        <dl class="details">
+        <div class="detail-row"><dt>Description</dt><dd>This demo presents a Franka Panda lifting and releasing a porcelain cup in a ceramics studio. The full robot sequence is replayed from supplied motion data. A separate native PhysX simulation computes the cup&#x27;s free fall and impact: a contact-impulse threshold switches the intact body to 36 precomputed closed fragments, preserving the pre-impact rigid-body motion before simulating their collisions and settling. Validation checks cover finite states, fragment separation, residual speed, floor penetration, momentum handoff, and excessive energy growth. Blender Cycles renders the cached result with a slowed physics playback. The model demonstrates impact-triggered prefracture rather than crack propagation or calibrated ceramic failure.</dd></div>
+        <div class="detail-row"><dt>Software Version</dt><dd>NVIDIA Isaac Sim 5.1; Isaac Lab 2.3; Blender 4.5 LTS. Exact patch / PhysX SDK versions were not recorded.</dd></div>
+        <div class="detail-row"><dt>Source Repository</dt><dd><a href="https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/simulation/cup">https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/simulation/cup</a></dd></div>
+        <div class="detail-row"><dt>Author</dt><dd>Shutian Zheng, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="demo-group" aria-labelledby="group-7-title">
+      <h2 id="group-7-title">demo07</h2>
+      <div class="demo-layout">
+        <div class="video-panel">
+          <div class="carousel" id="group-7-videos" tabindex="0" role="region" aria-roledescription="carousel" aria-label="demo07 videos">
+          <figure class="slide">
+            <video controls muted loop playsinline autoplay preload="metadata" aria-label="01">
+              <source src="../demos_isaac/demo07/01.mp4" type="video/mp4">
+              Your browser does not support embedded video. Use the link below.
+            </video>
+            <figcaption>01 · <a href="../demos_isaac/demo07/01.mp4">Open video file</a></figcaption>
+          </figure>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" data-direction="-1" aria-controls="group-7-videos" aria-label="Previous video" disabled>← Previous</button>
+            <span class="slide-count" aria-live="polite" aria-atomic="true">1 / 1</span>
+            <button type="button" data-direction="1" aria-controls="group-7-videos" aria-label="Next video" disabled>Next →</button>
+          </div>
+        </div>
+        <dl class="details">
+        <div class="detail-row"><dt>Description</dt><dd>This demo shows a Franka Panda opening and closing a record player&#x27;s dust cover in a listening-booth scene. A native CPU PhysX simulation models the hinged cover, motor-driven platter, and robot. After approaching the handle, the robot uses a releasable fixed grasp constraint to lift the cover, holds it open while the platter runs near 33⅓ RPM, then closes it, releases, and retreats. Automated checks evaluate opening and closing angles, hinge stability, target tracking, platter speed, and grasp alignment. Blender Cycles renders the supplied motion cache with slowed playback. A separate hinge-only mode tests the mechanism without the robot grasp constraint.</dd></div>
+        <div class="detail-row"><dt>Software Version</dt><dd>NVIDIA Isaac Sim 5.1; Blender 4.5 LTS for final rendering. Exact patch / PhysX SDK versions were not recorded.</dd></div>
+        <div class="detail-row"><dt>Source Repository</dt><dd><a href="https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/simulation/turntable">https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/simulation/turntable</a></dd></div>
+        <div class="detail-row"><dt>Author</dt><dd>Shutian Zheng, Jinzhong Gu, Jiakai Chen, Xinyi Cao, Yan Shen, Hangke Sui, Ruihai Wu</dd></div>
         </dl>
       </div>
     </article>
