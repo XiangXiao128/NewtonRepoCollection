@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo07
+07 Record-Player Cover Operation
 
 ## Description
 This demo shows a Franka Panda opening and closing a record player's dust cover in a listening-booth scene. A native CPU PhysX simulation models the hinged cover, motor-driven platter, and robot. After approaching the handle, the robot uses a releasable fixed grasp constraint to lift the cover, holds it open while the platter runs near 33⅓ RPM, then closes it, releases, and retreats. Automated checks evaluate opening and closing angles, hinge stability, target tracking, platter speed, and grasp alignment. Blender Cycles renders the supplied motion cache with slowed playback. A separate hinge-only mode tests the mechanism without the robot grasp constraint.

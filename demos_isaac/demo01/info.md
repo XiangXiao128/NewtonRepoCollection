@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo01
+01
 
 ## Description
 DexFormer 2.0 is a research project towards a cross-embodiment foundation policy for dexterous grasping. It combines morphology-aware representations with Transformer-XL temporal memory to support generalization across robotic arms, dexterous hands, and objects, with real-world deployment on Flexiv–Revo3 and Flexiv–LEAP platforms.

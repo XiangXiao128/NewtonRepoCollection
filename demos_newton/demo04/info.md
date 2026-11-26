@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo04
+04 Viscous Honey Pouring
 
 ## Description
 This demo shows a Franka Panda tilting a honey-filled pouring vessel above a dish in a coffee-bar scene. Recorded robot poses provide the vessel motion. Newton's implicit MPM solver computes the downstream motion and contact of viscous material, with a metered-outlet option that explicitly specifies when and how material enters the stream. The supplied presentation replays cached motion and liquid surfaces in Blender Cycles, including reconstructed inlet-side liquid and film for a continuous visible surface. Users can change material parameters, regenerate simulation data, or adjust the scene and camera for rendering. The scripts report deposition and spill diagnostics without defining a task-level success score.

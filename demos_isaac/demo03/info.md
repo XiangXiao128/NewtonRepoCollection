@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo03
+03 Cucumber Cutting and Knife Placement
 
 ## Description
 A Franka robot retrieves a chef’s knife from a rack, cuts a cucumber on a chopping board, separates the two pieces, and returns the knife to a second rack. The task runs in a furnished kitchen in Isaac Sim 5.1. CPU PhysX simulates the robot, tool contacts, and separated rigid pieces, while custom geometry code slices and caps the cucumber mesh along the blade plane. A Cartesian waypoint controller drives the arm through differential inverse kinematics. Completion is checked from the resulting geometry, knife placement, and hand withdrawal. The supplied scene and scripts support new camera viewpoints and fresh simulation runs, with video and JSON reports as outputs.

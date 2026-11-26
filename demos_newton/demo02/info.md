@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo02
+02
 
 ## Description
 A self-contained GPU simulation demo of the Revo3 right hand grasping six YCB objects: apple, orange, banana, tomato soup can, mug and mustard bottle. The five fingertip gels are complete FEM volumes (7,756 nodes / 26,546 tetrahedra), simulated with GPU IPC contact and friction, so the gels visibly deform and each pad reports its contact force. The finger motion is prescribed and each object is held fixed in space. The repo includes a scripted grasp runner, an Isaac Sim path-traced renderer, a grasp planner for adding new YCB objects, and an interactive browser app. In the app, sliders close the fingers, a dropdown switches between the YCB objects, and each pad’s contact force updates live.

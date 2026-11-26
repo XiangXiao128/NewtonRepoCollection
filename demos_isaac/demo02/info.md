@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo02
+02
 
 ## Description
 RevoSim is a scalable multimodal tactile simulation framework for dexterous manipulation built on NVIDIA Isaac Sim and Isaac Lab. It integrates dual-hand kinematics and dynamics with visuotactile and piezoresistive sensing, supporting real-to-sim-to-real workflows.

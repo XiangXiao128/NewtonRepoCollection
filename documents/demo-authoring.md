@@ -4,7 +4,7 @@ Each direct subfolder of `demos_isaac` or `demos_newton` is one demo group. Its 
 
 The currently displayed video autoplays muted and loops. Moving to another slide starts that video automatically and pauses the others in the group. Player controls remain available, including sound. Autoplay follows browser settings.
 
-The information area keeps a fixed height. Software Version has one line of content height; Source Repository and Author each have two. Description uses the remaining height. Long text scrolls vertically inside its own content area, keeping the video and group layout stable.
+The page expands to a maximum width of 1600 px. Each desktop demo has a 600 px video and information area; on narrow screens, the information area is 460 px high below the video. Software Version has three lines of content height; Source Repository and Author each have two. Description uses the remaining height. Long text scrolls vertically inside its own content area, keeping the video and group layout stable.
 
 ## Edit group information
 

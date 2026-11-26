@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo06
+06 Cup Lifting and Impact Fracture
 
 ## Description
 This demo presents a Franka Panda lifting and releasing a porcelain cup in a ceramics studio. The full robot sequence is replayed from supplied motion data. A separate native PhysX simulation computes the cup's free fall and impact: a contact-impulse threshold switches the intact body to 36 precomputed closed fragments, preserving the pre-impact rigid-body motion before simulating their collisions and settling. Validation checks cover finite states, fragment separation, residual speed, floor penetration, momentum handoff, and excessive energy growth. Blender Cycles renders the cached result with a slowed physics playback. The model demonstrates impact-triggered prefracture rather than crack propagation or calibrated ceramic failure.

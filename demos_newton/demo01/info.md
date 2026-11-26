@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo01
+01
 
 ## Description
 A scripted simulation demo of the Revo3 left hand forming a five-point star with a closed rope loop and reversing the sequence. Newton XPBD simulates rope deformation, contact and friction, while prescribed trajectories drive the hand’s 21 joints. The rope has no attachments to the fingers; an idealized adaptive-length controller maintains tension. The repository includes forward/inverse simulation runners, an interactive browser viewer for trajectory replay, and a synchronized two-view renderer. The video features a dark studio environment, metallic highlights and a vivid red rope.

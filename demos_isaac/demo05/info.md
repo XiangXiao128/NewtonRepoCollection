@@ -7,7 +7,7 @@
      Add or remove video rows when changing the group. -->
 
 ## Name
-demo05
+05 Robotic Rope Shaping
 
 ## Description
 A Franka robot reshapes a rope into a target letter through repeated pick-and-place actions on a table in a furnished living room. The rope is represented by 27 rigid capsule links connected by constrained joints, with CPU PhysX computing gravity, contact, friction, and chain motion in Isaac Sim 5.1. A scripted planner searches candidate grasp points and destinations using a simplified chain-drag model, then replans from the observed rope after each action. The robot executes these actions through differential inverse kinematics. Success requires the released rope to settle near the tabletop and match the target shape within a defined geometric tolerance. The scripts support camera changes, different letters, and controlled initial-state variation.
