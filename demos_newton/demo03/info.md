@@ -48,7 +48,7 @@ The box is simulated in MuJoCo, with the lid modeled as a rigid body attached by
 Newton 1.6.1, Isaac Lab 3.0+, Isaac Sim 6.1
 
 ## Source Repository
-<!-- Add the source repository URL. -->
+https://github.com/TabeChef/TabeChef
 
 ## Author
 | Name | Homepage | Email |
