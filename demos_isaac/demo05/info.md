@@ -16,18 +16,18 @@ A Franka robot reshapes a rope into a target letter through repeated pick-and-pl
 NVIDIA Isaac Sim 5.1 (standalone); bundled PhysX. Exact patch / SDK versions were not recorded.
 
 ## Source Repository
-https://github.com/real2worlds2real/real2worlds2real/tree/main/experiments/scene_demos/SceneOperationAssets/isaac/rope
+https://github.com/real2worlds2real/scene_demos
 
 ## Author
 | Name | Homepage | Email |
 | --- | --- | --- |
 | Shutian Zheng | | |
 | Jinzhong Gu | | |
-| Jiakai Chen | | |
+| Jiakai Chen | https://jiaka1chen.github.io/ |  |
 | Xinyi Cao | | |
-| Yan Shen | | |
-| Hangke Sui | | |
-| Ruihai Wu | | |
+| Yan Shen | https://sxy7147.github.io/ |  |
+| Hangke Sui | https://suihangke.github.io/ |  |
+| Ruihai Wu | https://warshallrho.github.io/ |  |
 
 ## Author Homepage
 <!-- Add a personal homepage URL. Used as the author's name link when provided. -->

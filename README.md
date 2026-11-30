@@ -2,7 +2,7 @@
 
 Watch the demos online:
 
-- [Isaac Demos](https://xiangxiao128.github.io/NewtonRepoCollection/documents/demos_isaac.html): 7 groups, 10 videos.
+- [Isaac Demos](https://xiangxiao128.github.io/NewtonRepoCollection/documents/demos_isaac.html): 8 groups, 11 videos.
 - [Newton Demos](https://xiangxiao128.github.io/NewtonRepoCollection/documents/demos_newton.html): 4 groups, 10 videos.
 
 Scan the QR code to open Newton Demos:
