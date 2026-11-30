@@ -130,6 +130,19 @@ Alice <Team>
         self.assertIn('**unfinished', html)
         self.assertIn(description, info.read_text())
 
+    def test_description_renders_task_headings_and_preserves_paragraphs(self):
+        self.build()
+        info = self.group / 'info.md'
+        description = 'Overview.\n\n### Long-Horizon Tasks\n\nFirst task.\n\n### Short-Horizon Tasks\n\nSecond task.'
+        info.write_text(re.sub(r'(?m)^## Description\n.*?(?=^## )', '## Description\n' + description + '\n\n', info.read_text(), flags=re.S))
+        self.build()
+        html = self.page().read_text()
+        self.assertIn('<h3 class="description-heading">Long-Horizon Tasks</h3>', html)
+        self.assertIn('<h3 class="description-heading">Short-Horizon Tasks</h3>', html)
+        self.assertIn('</h3>\n\nFirst task.', html)
+        self.assertNotIn('### Long-Horizon Tasks', html)
+        self.assertIn(description, info.read_text())
+
     def test_author_name_links_to_homepage_or_email_without_extra_rows(self):
         self.build()
         info = self.group / 'info.md'

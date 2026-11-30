@@ -6,9 +6,11 @@ The currently displayed video autoplays muted and loops. Moving to another slide
 
 The page expands to a maximum width of 1600 px. Each desktop demo has a 600 px video and information area; on narrow screens, the information area is 460 px high below the video. Software Version has three lines of content height; Source Repository and Author each have two. Description uses the remaining height. Long text scrolls vertically inside its own content area, keeping the video and group layout stable.
 
+Both galleries share `documents/assets/demos.css`. The primary accent is NVIDIA Green (`#76B900`), with darker green links for readability.
+
 ## Edit group information
 
-Every group contains an `info.md` with the same English headings. Fill in text below the headings, outside the HTML comments. Keep the headings and video table column names unchanged. Description supports inline bold text using `**text**`, for example `**MujocoSolver and VBD**`. Other text fields use plain text, and Source Repository accepts a complete HTTP or HTTPS URL. Empty text fields remain blank on the page.
+Every group contains an `info.md` with the same English headings. Fill in text below the headings, outside the HTML comments. Keep the headings and video table column names unchanged. Description supports inline bold text using `**text**`, for example `**MujocoSolver and VBD**`, and subsection headings using `### Heading`. Blank lines preserve paragraph separation. Other text fields use plain text, and Source Repository accepts a complete HTTP or HTTPS URL. Empty text fields remain blank on the page.
 
 For example:
 

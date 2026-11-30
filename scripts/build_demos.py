@@ -164,6 +164,7 @@ def render_group(data, index, output_dir):
         value = escape(data[field])
         if field == 'Description':
             value = re.sub(r'\*\*(\S(?:.*?\S)?)\*\*', r'<strong>\1</strong>', value)
+            value = re.sub(r'(?m)^### ([^\n]+)$', r'<h3 class="description-heading">\1</h3>', value)
         elif field == 'Source Repository' and value:
             value = f'<a href="{value}">{value}</a>'
         elif field == 'Author':
@@ -195,6 +196,7 @@ def render_group(data, index, output_dir):
 
 def render_page(kind, groups, output_dir):
     other = 'newton' if kind == 'isaac' else 'isaac'
+    page_title = escape('EXPLORATION & USER CASES of NEWTON · PHYSICAL AI RESEARCH COMMUNITY' if kind == 'newton' else f'{kind.title()} Demos')
     articles = '\n'.join(render_group(data, i, output_dir) for i, data in enumerate(groups, 1))
     return f'''<!doctype html>
 <!-- Generated from demo group info.md files. Edit those files, then run scripts/build_demos.py. -->
@@ -202,18 +204,18 @@ def render_page(kind, groups, output_dir):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{kind.title()} Demos</title>
+  <title>{page_title}</title>
   <link rel="stylesheet" href="assets/demos.css">
   <script src="assets/demos.js" defer></script>
 </head>
 <body>
   <nav aria-label="Page navigation">
-    <a href="../README.md">Repository README</a>
+    <a href="https://github.com/XiangXiao128/NewtonRepoCollection">GitHub Repository</a>
     <a href="demos_{other}.html">{other.title()} Demos →</a>
   </nav>
   <main>
-    <h1>{kind.title()} Demos</h1>
-    <p class="intro">Swipe or use the arrow buttons to browse each group's videos.</p>
+    <h1>{page_title}</h1>
+    <p class="intro">Maintainers: Xiang Xiao, Lu Shi</p>
     <div class="demo-list">
 {articles or '    <p>No demo groups yet.</p>'}
     </div>
