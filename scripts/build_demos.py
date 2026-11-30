@@ -196,7 +196,9 @@ def render_group(data, index, output_dir):
 
 def render_page(kind, groups, output_dir):
     other = 'newton' if kind == 'isaac' else 'isaac'
-    page_title = escape('EXPLORATION & USER CASES of NEWTON · PHYSICAL AI RESEARCH COMMUNITY' if kind == 'newton' else f'{kind.title()} Demos')
+    other_label = 'Newton' if other == 'newton' else 'PhysX'
+    platform = 'NEWTON' if kind == 'newton' else 'PHYSX'
+    page_title = escape(f'EXPLORATION & USER CASES of {platform} · PHYSICAL AI RESEARCH COMMUNITY')
     articles = '\n'.join(render_group(data, i, output_dir) for i, data in enumerate(groups, 1))
     return f'''<!doctype html>
 <!-- Generated from demo group info.md files. Edit those files, then run scripts/build_demos.py. -->
@@ -211,7 +213,7 @@ def render_page(kind, groups, output_dir):
 <body>
   <nav aria-label="Page navigation">
     <a href="https://github.com/XiangXiao128/NewtonRepoCollection">GitHub Repository</a>
-    <a href="demos_{other}.html">{other.title()} Demos →</a>
+    <a href="demos_{other}.html">{other_label} →</a>
   </nav>
   <main>
     <h1>{page_title}</h1>
