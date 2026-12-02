@@ -1,6 +1,12 @@
 # NewtonRepoCollection
 
-Hello everyone! We collect demos of robotics research by university students using NVIDIA Newton and PhysX. We want to learn how NVIDIA tools support your projects and hear your feedback on using them. We always welcome you to share your work and experiences with us!
+## 👋 Hello, robotics community!
+
+We collect **robotics research demos by university students** using **NVIDIA Newton and PhysX**.
+
+We'd love to learn how NVIDIA tools support your projects and hear your feedback on using them.
+
+🚀 **Your work, experiences, and feedback are always welcome!**
 
 Watch the demos online:
 
