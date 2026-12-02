@@ -87,6 +87,12 @@ For an existing group, copy the video into its folder and add its Name / Path ro
 
 For a new group, create a subfolder under `demos_isaac` or `demos_newton`, add videos, and run the build command. A new English `info.md` is initialized from the files in that folder, then included in the gallery. Fill in the new template and rebuild. Existing metadata is never overwritten. Group order follows folder names.
 
+## Visitor statistics
+
+Both pages display a `Total site views` counter at the bottom, powered by [Busuanzi](https://busuanzi.ibruce.info/). The service loads only on `xiangxiao128.github.io/NewtonRepoCollection/`; local previews show an availability message and make no counter requests. The number is the provider's cumulative site pageview count, not a count of unique people or IP addresses. Busuanzi groups site totals by hostname, so other pages on that hostname that use the same service can contribute. Counts start when tracking is installed and cannot recover past visits. If the service is blocked or unavailable, the page displays `Unavailable` rather than a made-up count. Publish the regenerated HTML and shared JavaScript/CSS together.
+
+The footer also embeds the shared [MapMyVisitors](https://mapmyvisitors.com/) visitor map using the supplied widget key. Both pages use the same map. Its script loads over HTTPS only on the published site; local previews show an availability message. To replace the map, update `data-map-src` in the page template in `scripts/build_demos.py` and rebuild. IP-derived locations are approximate. MapMyVisitors and Busuanzi are separate services, so their visitor and view totals may differ.
+
 ## Verification
 
 ```sh

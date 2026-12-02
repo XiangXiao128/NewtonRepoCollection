@@ -222,6 +222,13 @@ def render_page(kind, groups, output_dir):
 {articles or '    <p>No demo groups yet.</p>'}
     </div>
   </main>
+  <footer class="page-stats" aria-label="Visitor statistics">
+    <section class="visitor-map" aria-label="Visitor map">
+      <p id="visitor-map-status" role="status">Visitor map is available on the published site.</p>
+      <div id="visitor-map-widget" data-map-src="https://mapmyvisitors.com/map.js?d=biz5HHmPezA5N3xRwJx_-01GAYDraksDZDizgA9kAWk&amp;cl=ffffff&amp;w=a"></div>
+    </section>
+    <span id="busuanzi_container_site_pv">Total site views: <span id="busuanzi_value_site_pv" aria-live="polite">—</span></span>
+  </footer>
 </body>
 </html>
 '''

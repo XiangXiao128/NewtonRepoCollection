@@ -71,6 +71,15 @@ class BuildTests(unittest.TestCase):
                                         '../demos_isaac/demo01/clip%20two.mp4'])
         self.assertEqual(Page((self.root / 'documents/demos_newton.html').read_text()).groups, 1)
 
+    def test_both_pages_keep_the_shared_visitor_map_when_rebuilt(self):
+        self.build()
+        for kind in ('isaac', 'newton'):
+            html = (self.root / f'documents/demos_{kind}.html').read_text()
+            self.assertEqual(html.count('id="visitor-map-widget"'), 1)
+            self.assertIn('https://mapmyvisitors.com/map.js?d=biz5HHmPezA5N3xRwJx_-01GAYDraksDZDizgA9kAWk&amp;cl=ffffff&amp;w=a', html)
+            self.assertLess(html.index('</main>'), html.index('id="visitor-map-widget"'))
+            self.assertIn('id="busuanzi_value_site_pv"', html)
+
     def test_info_edits_sync_text_name_order_and_preserve_input(self):
         self.build()
         info = self.group / 'info.md'

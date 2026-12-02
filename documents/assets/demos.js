@@ -65,3 +65,43 @@ document.querySelectorAll(".demo-group").forEach((group) => {
   });
   update();
 });
+
+// The hosted service aggregates loads across the site's published pages.
+// Local previews and alternate hosts must not pollute the public count.
+const siteViews = document.getElementById("busuanzi_value_site_pv");
+const siteViewsContainer = document.getElementById("busuanzi_container_site_pv");
+const isPublishedSite = location.hostname === "xiangxiao128.github.io" && location.pathname.startsWith("/NewtonRepoCollection/");
+if (siteViews && siteViewsContainer) {
+  if (isPublishedSite) {
+    const counterScript = document.createElement("script");
+    counterScript.async = true;
+    counterScript.src = "https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js";
+    const showUnavailable = () => {
+      if (!/^\d+$/.test(siteViews.textContent.trim())) {
+        siteViews.textContent = "Unavailable";
+        siteViewsContainer.style.display = "inline";
+      }
+    };
+    counterScript.addEventListener("error", showUnavailable);
+    document.head.appendChild(counterScript);
+    setTimeout(showUnavailable, 12000);
+  } else {
+    siteViews.textContent = "Available on the published site";
+  }
+}
+
+const visitorMap = document.getElementById("visitor-map-widget");
+const visitorMapStatus = document.getElementById("visitor-map-status");
+if (visitorMap && visitorMapStatus && isPublishedSite) {
+  visitorMapStatus.textContent = "Loading visitor map…";
+  const mapScript = document.createElement("script");
+  mapScript.type = "text/javascript";
+  mapScript.id = "mapmyvisitors";
+  mapScript.async = true;
+  mapScript.src = visitorMap.dataset.mapSrc;
+  mapScript.addEventListener("load", () => { visitorMapStatus.hidden = true; });
+  mapScript.addEventListener("error", () => {
+    visitorMapStatus.textContent = "Visitor map is currently unavailable.";
+  });
+  visitorMap.appendChild(mapScript);
+}
