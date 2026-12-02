@@ -11,7 +11,14 @@ Scan the QR code to open Newton Demos:
 
 ## Contribute a demo
 
-Submit your video files and an English `info.md` in a pull request. CI checks the submission; maintainers review and merge approved demos into `main`; GitHub Actions then generates and publishes the gallery pages. Contributors do not need to submit generated HTML or change the website's CSS or JavaScript.
+Choose either contribution method:
+
+| Method | How to submit |
+| --- | --- |
+| [Issue](https://github.com/XiangXiao128/NewtonRepoCollection/issues/new?template=demo_submission.yml) | Upload videos and an English `info.md`, or paste its contents, using the demo submission form. No fork or Git commands are needed. Maintainers review the materials and prepare a linked pull request. |
+| [Pull request](CONTRIBUTING.md#submit-a-pull-request) | Add videos and `info.md` to a branch and open a pull request. Use a fork if you do not have repository write access. |
+
+Both methods go through CI checks and maintainer review before merging into `main`. GitHub Actions then generates and publishes the gallery pages. Contributors do not need to submit generated HTML or change the website's CSS or JavaScript.
 
 See [Contributing](CONTRIBUTING.md) for the folder structure, metadata template, submission steps, and maintainer review process.
 
@@ -44,17 +51,19 @@ Press Ctrl+C to stop watching. Without the watcher running, saved Markdown chang
 The [Demo site CI/CD workflow](.github/workflows/pages.yml) implements this process:
 
 ```text
-Contributor submits videos + info.md in a pull request
+Issue submission → maintainer reviews materials and prepares a pull request
+Direct PR submission → contributor adds videos + info.md in a pull request
+Both routes:
   → CI validates metadata and paths, runs tests, and builds both galleries
   → Maintainer reviews, approves, and merges into main
   → CI rebuilds the merged content
   → GitHub Actions publishes both galleries and their videos
 ```
 
-Pull requests do not deploy. Clicking Approve alone does not deploy either; merging into `main` triggers publication. Failed checks stop the deployment. Neither contributors nor maintainers need to generate or commit HTML for online updates. The workflow publishes generated files directly and does not commit them back, so local previews still need the build command or watcher above.
+Issues, comments, and unmerged pull requests do not deploy. Issue submissions are organized into repository files by a maintainer; this step is manual. Clicking Approve alone does not deploy either; merging into `main` triggers publication. Failed checks stop the deployment. Neither contributors nor maintainers need to generate or commit HTML for online updates. The workflow publishes generated files directly and does not commit them back, so local previews still need the build command or watcher above.
 
 For one-time setup, select **GitHub Actions** as the Pages source, and protect `main` with required pull request reviews and the **Check and build galleries** status check. The workflow publishes any push to `main`; branch rules enforce the review requirement. See [repository setup](CONTRIBUTING.md#one-time-repository-setup) for the exact settings and manual retry instructions. The current gallery URLs stay unchanged.
 
-Local edits and unmerged contributor submissions are not published. See [Contributing](CONTRIBUTING.md#maintainer-review-and-publication) for the review and publication steps.
+Local edits and unmerged contributor submissions are not published. See [Contributing](CONTRIBUTING.md#maintainer-review-and-publication) for the review and publication steps. The Issue form and pull request template become available on GitHub after these template files are merged into `main`.
 
 See [Demo Authoring](documents/demo-authoring.md) for the template and instructions for adding videos or groups. Generated HTML should not be edited directly.

@@ -1,0 +1,62 @@
+name: Submit a demo
+description: Share demo videos and metadata for maintainer review. No fork is required.
+title: "[Demo] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit one demo group per Issue. Upload your videos and an English `info.md`, or paste its complete contents below.
+        Use the [metadata template](https://github.com/XiangXiao128/NewtonRepoCollection/blob/main/CONTRIBUTING.md#metadata-template).
+        Maintainers will review the materials and prepare a pull request. The demo is published only after that PR passes CI, receives the required review, and is merged.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Newton
+        - PhysX / Isaac
+    validations:
+      required: true
+  - type: dropdown
+    id: submission-type
+    attributes:
+      label: Submission type
+      options:
+        - New demo group
+        - Update an existing demo group
+    validations:
+      required: true
+  - type: input
+    id: demo-title
+    attributes:
+      label: Demo title
+      placeholder: A short English title for the demo
+    validations:
+      required: true
+  - type: input
+    id: demo-folder
+    attributes:
+      label: Existing or proposed demo folder
+      description: For an update, identify the existing group. For a new group, maintainers can assign the folder number.
+      placeholder: demos_newton/demoNN or demos_isaac/demoNN
+  - type: textarea
+    id: videos
+    attributes:
+      label: Videos
+      description: Drag and drop your videos here. If attachment upload is unavailable, provide download links accessible to maintainers. Identify filenames and the intended display order.
+      placeholder: Upload videos or list download links and filenames.
+    validations:
+      required: true
+  - type: textarea
+    id: metadata
+    attributes:
+      label: Metadata (info.md)
+      description: Attach the completed English info.md, or paste its full contents inside a fenced Markdown code block. Include description, software versions, repository, authors, and the video table.
+      placeholder: Upload info.md or paste its complete contents here.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Mention unavailable metadata, source-code availability, or anything else maintainers should know.

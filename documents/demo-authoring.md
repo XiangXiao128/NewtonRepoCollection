@@ -1,6 +1,6 @@
 # Demo Authoring
 
-For contributor submissions, start with [Contributing](../CONTRIBUTING.md). Contributors submit video files and an English `info.md`; maintainers review and merge approved submissions. CI/CD then generates and publishes the pages. This document provides the detailed metadata and local preview reference.
+For contributor submissions, start with [Contributing](../CONTRIBUTING.md). Contributors can upload videos and an English `info.md` through an Issue, or submit the files directly in a pull request. Maintainers organize approved Issue materials into a linked pull request. After review and merge, CI/CD generates and publishes the pages. This document provides the detailed metadata and local preview reference.
 
 Each direct subfolder of `demos_isaac` or `demos_newton` is one demo group. Its videos appear in one horizontal carousel, with shared information on the right. On narrow screens, the information appears below the carousel. Swipe, scroll horizontally, use the arrow buttons, or focus the carousel and press the left/right arrow keys to change videos.
 
