@@ -38,7 +38,7 @@ class BuildTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.group = self.root / 'demos_isaac' / 'demo01'
+        self.group = self.root / 'demos_physx' / 'demo01'
         self.group.mkdir(parents=True)
         (self.group / '01.mp4').write_bytes(b'video fixture')
         (self.group / 'clip two.mp4').write_bytes(b'video fixture')
@@ -56,7 +56,7 @@ class BuildTests(unittest.TestCase):
         return result
 
     def page(self):
-        return self.root / 'documents' / 'demos_isaac.html'
+        return self.root / 'documents' / 'demos_physx.html'
 
     def test_check_requires_submitted_metadata_without_creating_files(self):
         result = subprocess.run([sys.executable, str(SCRIPT), '--root', str(self.root), '--check'],
@@ -91,13 +91,28 @@ class BuildTests(unittest.TestCase):
         self.assertIn('| clip two | clip two.mp4 |', info)
         page = Page(self.page().read_text())
         self.assertEqual(page.groups, 1)
-        self.assertEqual(page.sources, ['../demos_isaac/demo01/01.mp4',
-                                        '../demos_isaac/demo01/clip%20two.mp4'])
+        self.assertEqual(page.sources, ['../demos_physx/demo01/01.mp4',
+                                        '../demos_physx/demo01/clip%20two.mp4'])
         self.assertEqual(Page((self.root / 'documents/demos_newton.html').read_text()).groups, 1)
+
+    def test_physx_folder_and_gallery_use_physx_names(self):
+        self.build()
+        html = self.page().read_text()
+        self.assertEqual(Page(html).groups, 1)
+        self.assertIn('../demos_physx/demo01/01.mp4', html)
+        self.assertIn('href="demos_newton.html">Newton →</a>', html)
+        newton_html = (self.root / 'documents/demos_newton.html').read_text()
+        self.assertIn('href="demos_physx.html">PhysX →</a>', newton_html)
+        self.assertFalse((self.root / 'demos_isaac').exists())
+
+    def test_build_creates_only_current_gallery_pages_without_redirects(self):
+        self.build()
+        pages = {page.name for page in (self.root / 'documents').glob('*.html')}
+        self.assertEqual(pages, {'demos_physx.html', 'demos_newton.html'})
 
     def test_both_pages_keep_the_shared_visitor_map_when_rebuilt(self):
         self.build()
-        for kind in ('isaac', 'newton'):
+        for kind in ('physx', 'newton'):
             html = (self.root / f'documents/demos_{kind}.html').read_text()
             self.assertEqual(html.count('id="visitor-map-widget"'), 1)
             self.assertIn('https://mapmyvisitors.com/map.js?d=biz5HHmPezA5N3xRwJx_-01GAYDraksDZDizgA9kAWk&amp;co=f5f7f2&amp;cl=c9ddb2&amp;ct=3f5134&amp;w=a', html)
@@ -136,7 +151,7 @@ Alice <Team>
         text = ''.join(page.text)
         for value in ['Robot & Object', 'A shared description.', 'Simulator 5.0', 'Alice <Team>', 'Second angle']:
             self.assertIn(value, text)
-        self.assertEqual(page.sources[0], '../demos_isaac/demo01/clip%20two.mp4')
+        self.assertEqual(page.sources[0], '../demos_physx/demo01/clip%20two.mp4')
         self.assertEqual(info.read_text(), edited)
         self.assertIn('href="https://example.com/source"', self.page().read_text())
 

@@ -38,7 +38,7 @@ body:
     attributes:
       label: Existing or proposed demo folder
       description: For an update, identify the existing group. For a new group, maintainers can assign the folder number.
-      placeholder: demos_newton/demoNN or demos_isaac/demoNN
+      placeholder: demos_newton/demoNN or demos_physx/demoNN
   - type: textarea
     id: videos
     attributes:

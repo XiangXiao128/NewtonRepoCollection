@@ -53,7 +53,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp -R documents demos_isaac demos_newton _site/
+          cp -R documents demos_physx demos_newton _site/
 
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

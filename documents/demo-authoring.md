@@ -2,7 +2,9 @@
 
 For contributor submissions, start with [Contributing](../CONTRIBUTING.md). Contributors can upload videos and an English `info.md` through an Issue, or submit the files directly in a pull request. Maintainers organize approved Issue materials into a linked pull request. After review and merge, CI/CD generates and publishes the pages. This document provides the detailed metadata and local preview reference.
 
-Each direct subfolder of `demos_isaac` or `demos_newton` is one demo group. Its videos appear in one horizontal carousel, with shared information on the right. On narrow screens, the information appears below the carousel. Swipe, scroll horizontally, use the arrow buttons, or focus the carousel and press the left/right arrow keys to change videos.
+Each direct subfolder of `demos_physx` or `demos_newton` is one demo group. Its videos appear in one horizontal carousel, with shared information on the right. On narrow screens, the information appears below the carousel. Swipe, scroll horizontally, use the arrow buttons, or focus the carousel and press the left/right arrow keys to change videos.
+
+PhysX videos and metadata live in `demos_physx/`, and its gallery is generated at `documents/demos_physx.html`. Use this page URL for PhysX demos; the previous Isaac gallery URL is no longer published.
 
 The currently displayed video autoplays muted and loops. Moving to another slide starts that video automatically and pauses the others in the group. Player controls remain available, including sound. Autoplay follows browser settings.
 
@@ -71,7 +73,7 @@ Run from the repository root:
 python3 scripts/build_demos.py
 ```
 
-The script reads every group's `info.md` and regenerates `documents/demos_isaac.html` and `documents/demos_newton.html`. It preserves existing `info.md` files. If a required heading or video path is invalid, it reports the affected file and leaves the existing HTML pages unchanged.
+The script reads every group's `info.md` and regenerates `documents/demos_physx.html` and `documents/demos_newton.html`. It preserves existing `info.md` files. If a required heading or video path is invalid, it reports the affected file and leaves the existing HTML pages unchanged.
 
 For automatic rebuilding while editing:
 
@@ -89,13 +91,15 @@ CI runs `python3 scripts/build_demos.py --check` before building. This mode requ
 
 For an existing group, copy the video into its folder and add its Name / Path row to `info.md`. Remove rows when removing videos, and update paths when renaming files. The explicit table controls which videos are displayed.
 
-For a new group, create a subfolder under `demos_isaac` or `demos_newton`, add videos, and run the build command. A new English `info.md` is initialized from the files in that folder, then included in the gallery. Fill in the new template and rebuild. Existing metadata is never overwritten. Group order follows folder names.
+For a new group, create a subfolder under `demos_physx` or `demos_newton`, add videos, and run the build command. A new English `info.md` is initialized from the files in that folder, then included in the gallery. Fill in the new template and rebuild. Existing metadata is never overwritten. Group order follows folder names.
 
 ## Visitor statistics
 
 Both pages display a `Total site views` counter at the bottom, powered by [Busuanzi](https://busuanzi.ibruce.info/). The service loads only on `xiangxiao128.github.io/NewtonRepoCollection/`; local previews show an availability message and make no counter requests. The number is the provider's cumulative site pageview count, not a count of unique people or IP addresses. Busuanzi groups site totals by hostname, so other pages on that hostname that use the same service can contribute. Counts start when tracking is installed and cannot recover past visits. If the service is blocked or unavailable, the page displays `Unavailable` rather than a made-up count. Publish the regenerated HTML and shared JavaScript/CSS together.
 
 The footer also embeds the shared [MapMyVisitors](https://mapmyvisitors.com/) visitor map using the supplied widget key. Both pages use the same map. Its script loads over HTTPS only on the published site; local previews show an availability message. To replace the map, update `data-map-src` in the page template in `scripts/build_demos.py` and rebuild. IP-derived locations are approximate. MapMyVisitors and Busuanzi are separate services, so their visitor and view totals may differ.
+
+The PhysX page rename keeps the same hostname, Busuanzi site counter, and MapMyVisitors widget key. Existing site totals are retained, and visits to the new page continue to accumulate through the same services. Reports grouped by page URL may list the new gallery path separately from the old one. Removing the old page does not reset the services' stored statistics or change the map's reporting period.
 
 The map uses a pale gray-white background (`co=f5f7f2`), light green land (`cl=c9ddb2`), and dark gray-green text (`ct=3f5134`). These query parameters control the map palette independently of the page's CSS. The provider's visitor markers retain their original colors.
 

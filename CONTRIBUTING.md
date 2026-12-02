@@ -16,7 +16,7 @@ Both methods lead to a reviewed pull request. Once that pull request is merged i
 - One or more video files. MP4 is preferred; check that each video plays in a browser.
 - An `info.md` containing the demo title, description, software versions, source repository, authors, and video list.
 
-Use `demos_newton/` for Newton demos and `demos_isaac/` for PhysX / Isaac demos. Each demo group has one folder. Videos in the same group share the description, software versions, repository, and authors, and appear in a carousel on the website.
+Use `demos_newton/` for Newton demos and `demos_physx/` for PhysX / Isaac demos. Each demo group has one folder. Videos in the same group share the description, software versions, repository, and authors, and appear in a carousel on the website.
 
 For a new group submitted by pull request, use the next unused `demoNN` folder number, with two digits. Maintainers may adjust the number if submissions overlap. For an update to an existing group, edit that group's folder and `info.md`. Issue contributors can leave a new folder number undecided; maintainers assign it when preparing the files.
 
@@ -105,7 +105,7 @@ An optional local preview is available with Python 3.9 or newer:
 python3 scripts/build_demos.py
 ```
 
-Then open `documents/demos_newton.html` or `documents/demos_isaac.html` in a browser. You do not need to include the locally generated HTML in your submission.
+Then open `documents/demos_newton.html` or `documents/demos_physx.html` in a browser. You do not need to include the locally generated HTML in your submission.
 
 ## Maintainer review and publication
 
@@ -122,7 +122,7 @@ Neither contributors nor maintainers need to commit regenerated HTML for publica
 
 Maintainers must enable the following settings after committing the workflow:
 
-1. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. The two gallery URLs stay unchanged. See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+1. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. The galleries are published at `documents/demos_newton.html` and `documents/demos_physx.html`. See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 2. Add a branch protection rule or ruleset for `main` that requires a pull request, at least one approving review, and the **Check and build galleries** status check before merging. Select that check after the workflow has run once. See [GitHub's branch protection guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 
 The workflow publishes any push to `main`; branch protection is what enforces the review requirement. Use reviewed pull requests for gallery updates and avoid bypassing those rules.

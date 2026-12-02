@@ -12,7 +12,8 @@ from urllib.parse import quote, urlsplit
 
 
 REPO = Path(__file__).resolve().parents[1]
-KINDS = ('isaac', 'newton')
+PAGE_FILES = {'physx': 'demos_physx.html', 'newton': 'demos_newton.html'}
+KINDS = tuple(PAGE_FILES)
 VIDEO_TYPES = {'.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.m4v': 'video/mp4'}
 FIELDS = ('Name', 'Description', 'Software Version', 'Source Repository', 'Author', 'Videos')
 CONTACT_FIELDS = ('Author Homepage', 'Author Email')
@@ -195,7 +196,7 @@ def render_group(data, index, output_dir):
 
 
 def render_page(kind, groups, output_dir):
-    other = 'newton' if kind == 'isaac' else 'isaac'
+    other = 'newton' if kind == 'physx' else 'physx'
     other_label = 'Newton' if other == 'newton' else 'PhysX'
     platform = 'NEWTON' if kind == 'newton' else 'PHYSX'
     page_title = escape(f'EXPLORATION & USER CASES of {platform} · PHYSICAL AI RESEARCH COMMUNITY')
@@ -213,7 +214,7 @@ def render_page(kind, groups, output_dir):
 <body>
   <nav aria-label="Page navigation">
     <a href="https://github.com/XiangXiao128/NewtonRepoCollection">GitHub Repository</a>
-    <a href="demos_{other}.html">{other_label} →</a>
+    <a href="{PAGE_FILES[other]}">{other_label} →</a>
   </nav>
   <main>
     <h1>{page_title}</h1>
@@ -258,8 +259,9 @@ def build(root, check=False):
                     create_info(group)
                 if (group / 'info.md').exists():
                     groups.append(read_info(group / 'info.md'))
-        pages[output_dir / f'demos_{kind}.html'] = render_page(kind, groups, output_dir)
-        print(f'{kind.title()}: {len(groups)} groups, {sum(len(g["videos"]) for g in groups)} videos', flush=True)
+        pages[output_dir / PAGE_FILES[kind]] = render_page(kind, groups, output_dir)
+        label = 'PhysX' if kind == 'physx' else 'Newton'
+        print(f'{label}: {len(groups)} groups, {sum(len(g["videos"]) for g in groups)} videos', flush=True)
     if check:
         return
     # Validate every group before replacing either gallery.
