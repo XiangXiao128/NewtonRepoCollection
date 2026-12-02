@@ -95,6 +95,8 @@ The footer also embeds the shared [MapMyVisitors](https://mapmyvisitors.com/) vi
 
 The map uses a pale gray-white background (`co=f5f7f2`), light green land (`cl=c9ddb2`), and dark gray-green text (`ct=3f5134`). These query parameters control the map palette independently of the page's CSS. The provider's visitor markers retain their original colors.
 
+The map's Pageviews and date labels are hidden by the shared CSS; the Busuanzi total below the map remains visible. Hiding these labels does not change the map's reporting period. The provider documents the public widget as showing recent visits, independently of the date range selected on its statistics page; it must not be described as a permanent archive of all visitor locations.
+
 ## Verification
 
 ```sh

@@ -106,6 +106,7 @@ dd::-webkit-scrollbar-thumb { background: var(--nvidia-green); border-radius: 4p
 .visitor-map { width: 100%; max-width: 640px; margin: 0; }
 .visitor-map p { margin: 0; }
 #visitor-map-widget { width: 100%; overflow: hidden; }
+#visitor-map-widget .mapmyvisitors-visitors, #visitor-map-widget .mapmyvisitors-date { display: none !important; }
 #visitor-map-widget img, #visitor-map-widget iframe, #visitor-map-widget canvas { display: block; max-width: 100%; }
 @media (max-width: 700px) {
   body { padding: 24px 12px; }
