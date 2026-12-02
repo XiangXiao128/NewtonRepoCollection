@@ -243,7 +243,7 @@ def write_changed(path, text):
     pending.replace(path)
 
 
-def build(root):
+def build(root, check=False):
     output_dir = root / 'documents'
     pages = {}
     for kind in KINDS:
@@ -251,11 +251,17 @@ def build(root):
         groups = []
         for group in sorted(folder.iterdir()) if folder.exists() else []:
             if group.is_dir():
-                create_info(group)
+                if check:
+                    if not (group / 'info.md').is_file() and video_files(group):
+                        raise ValueError(f'{group}: missing info.md; submit metadata with the videos')
+                else:
+                    create_info(group)
                 if (group / 'info.md').exists():
                     groups.append(read_info(group / 'info.md'))
         pages[output_dir / f'demos_{kind}.html'] = render_page(kind, groups, output_dir)
         print(f'{kind.title()}: {len(groups)} groups, {sum(len(g["videos"]) for g in groups)} videos', flush=True)
+    if check:
+        return
     # Validate every group before replacing either gallery.
     for path, content in pages.items():
         write_changed(path, content)
@@ -279,11 +285,13 @@ def snapshot(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=REPO, help='Repository root (default: this script\'s repository)')
-    parser.add_argument('--watch', action='store_true', help='Rebuild when metadata or video files change; refresh the browser to view updates')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--watch', action='store_true', help='Rebuild when metadata or video files change; refresh the browser to view updates')
+    mode.add_argument('--check', action='store_true', help='Validate submitted metadata and video paths without creating templates or writing HTML')
     args = parser.parse_args()
     root = args.root.resolve()
     try:
-        build(root)
+        build(root, check=args.check)
     except (OSError, ValueError) as error:
         print(f'Build failed: {error}', file=sys.stderr)
         if not args.watch:

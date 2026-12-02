@@ -1,0 +1,112 @@
+# Contributing Demos
+
+Contribute a demo by submitting its video files and an English `info.md` in a pull request. Maintainers Xiang Xiao and Lu Shi review submissions before adding them to the published gallery.
+
+## What to submit
+
+- One or more video files. MP4 is preferred; check that each video plays in a browser.
+- An `info.md` containing the demo title, description, software versions, source repository, authors, and video list.
+
+Use `demos_newton/` for Newton demos and `demos_isaac/` for PhysX / Isaac demos. Each demo group has one folder. Videos in the same group share the description, software versions, repository, and authors, and appear in a carousel on the website.
+
+For a new group, use the next unused `demoNN` folder number, with two digits. Maintainers may adjust the number if submissions overlap. For an update to an existing group, edit that group's folder and `info.md`.
+
+Example submission:
+
+```text
+demos_newton/
+└── demoNN/
+    ├── info.md
+    ├── 01.mp4
+    └── 02.mp4
+```
+
+## Metadata template
+
+Copy this template into your group's `info.md` and replace the example values. Keep all headings and table column names unchanged. Use English for the displayed text and list the software versions actually used. Leave unknown or inapplicable fields blank instead of guessing.
+
+```markdown
+# Demo Information
+
+## Name
+NN Demo Title
+
+## Description
+Describe what the video shows, the task being demonstrated, and how the simulation works.
+
+## Software Version
+Simulator name and version; other relevant software and versions.
+
+## Source Repository
+https://github.com/your-account/your-repository
+
+## Author
+Your Name
+
+## Author Homepage
+https://your-homepage.example
+
+## Author Email
+your-name@example.com
+
+## Videos
+| Name | Path |
+| --- | --- |
+| Front view | 01.mp4 |
+| Side view | 02.mp4 |
+```
+
+The `Name` field becomes the group title. Video paths are relative to `info.md`, must stay inside the group folder, and must match the submitted filenames. The table controls the displayed videos and their order. Add a row for each video you want displayed and remove the example rows you do not use.
+
+Author names link to their homepages when supplied, or to their email addresses when no homepage is provided. Contact fields are optional. For multiple authors, replace the single name under `Author` with this table; the separate `Author Homepage` and `Author Email` sections can remain blank:
+
+```markdown
+## Author
+| Name | Homepage | Email |
+| --- | --- | --- |
+| First Author | https://first-author.example | |
+| Second Author | | second-author@example.com |
+```
+
+Descriptions support `**bold text**`, `### Subsection headings`, and paragraphs separated by blank lines. See [Demo Authoring](documents/demo-authoring.md) for the full format reference.
+
+## Submit a pull request
+
+1. Fork this repository and create a branch for your submission. Collaborators with repository access can use a branch in this repository.
+2. Add your videos and completed `info.md` to the appropriate demo folder.
+3. Commit those files, push your branch, and open a pull request targeting `main`.
+4. In the pull request description, identify the platform and demo folder, summarize the demo, and say whether it is a new group or an update. Mention any unavailable metadata or source code.
+5. Wait for maintainer review and respond to any requested changes.
+
+Submit demo files and metadata only. The CI check validates the submission and builds the galleries without publishing them. Keep website styling, JavaScript, and unrelated demos out of a content submission.
+
+An optional local preview is available with Python 3.9 or newer:
+
+```sh
+python3 scripts/build_demos.py
+```
+
+Then open `documents/demos_newton.html` or `documents/demos_isaac.html` in a browser. You do not need to include the locally generated HTML in your submission.
+
+## Maintainer review and publication
+
+1. Review the submitted videos and metadata for the appropriate gallery, clear descriptions, accurate software versions, working repository and author links, and the intended video order. Request revisions as needed.
+2. Wait for the **Check and build galleries** check to pass. It runs the tests, checks JavaScript syntax, requires `info.md` for video groups, validates metadata and video paths, and builds both pages. Missing metadata and invalid paths must be corrected before merging.
+3. Preview locally when needed with `python3 scripts/build_demos.py`, then inspect playback, navigation, text layout, and links. Update the README group/video counts if the submission changes them.
+4. Approve and merge the reviewed pull request into `main`. An approval by itself does not deploy anything.
+5. The **Demo site CI/CD** workflow rechecks the merged source, generates the HTML, packages the pages and videos, and publishes them to GitHub Pages. Check its **Publish GitHub Pages** job and both published galleries after deployment.
+
+Neither contributors nor maintainers need to commit regenerated HTML for publication. The workflow publishes freshly generated files directly, without writing them back to the branch. Run the build command locally whenever you need to refresh the checked-in HTML for a local preview.
+
+## One-time repository setup
+
+Maintainers must enable the following settings after committing the workflow:
+
+1. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. The two gallery URLs stay unchanged. See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+2. Add a branch protection rule or ruleset for `main` that requires a pull request, at least one approving review, and the **Check and build galleries** status check before merging. Select that check after the workflow has run once. See [GitHub's branch protection guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+
+The workflow publishes any push to `main`; branch protection is what enforces the review requirement. Use reviewed pull requests for gallery updates and avoid bypassing those rules.
+
+The workflow can also be run manually from **Actions → Demo site CI/CD → Run workflow**. Select `main` to rebuild and republish its current content; manual runs on other branches only validate and build. This is useful for retrying a deployment after fixing Pages settings or a temporary deployment failure.
+
+Unmerged pull requests do not publish demos. The workflow uses GitHub's built-in token and does not require an extra repository secret. Website generation and tests run in CI; browser-loaded visitor statistics remain separate third-party services.

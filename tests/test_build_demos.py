@@ -58,6 +58,30 @@ class BuildTests(unittest.TestCase):
     def page(self):
         return self.root / 'documents' / 'demos_isaac.html'
 
+    def test_check_requires_submitted_metadata_without_creating_files(self):
+        result = subprocess.run([sys.executable, str(SCRIPT), '--root', str(self.root), '--check'],
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('missing info.md', result.stderr)
+        self.assertFalse((self.group / 'info.md').exists())
+        self.assertFalse(self.page().exists())
+
+    def test_check_validates_changes_without_replacing_generated_pages(self):
+        self.build()
+        original_page = self.page().read_text()
+        info = self.group / 'info.md'
+        info.write_text(info.read_text().replace('## Name\ndemo01', '## Name\nUpdated title'))
+        result = subprocess.run([sys.executable, str(SCRIPT), '--root', str(self.root), '--check'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.page().read_text(), original_page)
+        info.write_text(info.read_text().replace('| 01 | 01.mp4 |', '| 01 | missing.mp4 |'))
+        result = subprocess.run([sys.executable, str(SCRIPT), '--root', str(self.root), '--check'],
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('invalid or missing video path', result.stderr)
+        self.assertEqual(self.page().read_text(), original_page)
+
     def test_initial_build_groups_videos_and_creates_metadata(self):
         self.build()
         info = (self.group / 'info.md').read_text()

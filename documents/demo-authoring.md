@@ -1,5 +1,7 @@
 # Demo Authoring
 
+For contributor submissions, start with [Contributing](../CONTRIBUTING.md). Contributors submit video files and an English `info.md`; maintainers review and merge approved submissions. CI/CD then generates and publishes the pages. This document provides the detailed metadata and local preview reference.
+
 Each direct subfolder of `demos_isaac` or `demos_newton` is one demo group. Its videos appear in one horizontal carousel, with shared information on the right. On narrow screens, the information appears below the carousel. Swipe, scroll horizontally, use the arrow buttons, or focus the carousel and press the left/right arrow keys to change videos.
 
 The currently displayed video autoplays muted and loops. Moving to another slide starts that video automatically and pauses the others in the group. Player controls remain available, including sound. Autoplay follows browser settings.
@@ -80,6 +82,8 @@ python3 scripts/build_demos.py --watch
 Keep the command running, save your edits, and refresh the browser. Stop it with Ctrl+C. Watching updates the HTML files on disk; it does not reload an open browser tab. No background service is installed.
 
 Both generated pages work when opened directly in a browser. Keep `documents/assets` and the demo video directories in their relative locations. If publishing the site, publish the rebuilt HTML, assets, and videos together.
+
+CI runs `python3 scripts/build_demos.py --check` before building. This mode requires an existing `info.md` for each group containing videos and validates the metadata and referenced video files without creating templates or changing HTML. For online publication, the GitHub Actions workflow rebuilds and deploys the merged source on `main`; generated HTML does not need to be committed. Local preview generation remains manual or watcher-driven. The one-time Pages and review-rule setup is documented in [Contributing](../CONTRIBUTING.md#one-time-repository-setup).
 
 ## Add videos or groups
 
