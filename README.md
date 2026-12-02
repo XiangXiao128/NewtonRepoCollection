@@ -17,7 +17,7 @@ Scan the QR code to open Newton Demos:
 
 <a href="https://xiangxiao128.github.io/NewtonRepoCollection/documents/demos_newton.html"><img src="documents/assets/newton-demos-qr.png" alt="QR code for the Newton Demos page" width="240" height="240"></a>
 
-## Contribute a demo
+## ✨ Contribute a demo
 
 Choose either contribution method:
 
