@@ -76,7 +76,7 @@ class BuildTests(unittest.TestCase):
         for kind in ('isaac', 'newton'):
             html = (self.root / f'documents/demos_{kind}.html').read_text()
             self.assertEqual(html.count('id="visitor-map-widget"'), 1)
-            self.assertIn('https://mapmyvisitors.com/map.js?d=biz5HHmPezA5N3xRwJx_-01GAYDraksDZDizgA9kAWk&amp;cl=ffffff&amp;w=a', html)
+            self.assertIn('https://mapmyvisitors.com/map.js?d=biz5HHmPezA5N3xRwJx_-01GAYDraksDZDizgA9kAWk&amp;co=f5f7f2&amp;cl=c9ddb2&amp;ct=3f5134&amp;w=a', html)
             self.assertLess(html.index('</main>'), html.index('id="visitor-map-widget"'))
             self.assertIn('id="busuanzi_value_site_pv"', html)
 

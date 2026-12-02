@@ -93,6 +93,8 @@ Both pages display a `Total site views` counter at the bottom, powered by [Busua
 
 The footer also embeds the shared [MapMyVisitors](https://mapmyvisitors.com/) visitor map using the supplied widget key. Both pages use the same map. Its script loads over HTTPS only on the published site; local previews show an availability message. To replace the map, update `data-map-src` in the page template in `scripts/build_demos.py` and rebuild. IP-derived locations are approximate. MapMyVisitors and Busuanzi are separate services, so their visitor and view totals may differ.
 
+The map uses a pale gray-white background (`co=f5f7f2`), light green land (`cl=c9ddb2`), and dark gray-green text (`ct=3f5134`). These query parameters control the map palette independently of the page's CSS. The provider's visitor markers retain their original colors.
+
 ## Verification
 
 ```sh
