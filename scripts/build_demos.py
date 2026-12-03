@@ -224,7 +224,8 @@ def render_page(kind, groups, output_dir):
     </div>
   </main>
   <footer class="page-stats" aria-label="Visitor statistics">
-    <section class="visitor-map" aria-label="Visitor map">
+    <section class="visitor-map" aria-labelledby="visitor-map-title">
+      <h2 class="visitor-map-title" id="visitor-map-title">Website Visitors Around the World</h2>
       <p id="visitor-map-status" role="status">Visitor map is available on the published site.</p>
       <div id="visitor-map-widget" data-map-src="https://mapmyvisitors.com/map.js?d=biz5HHmPezA5N3xRwJx_-01GAYDraksDZDizgA9kAWk&amp;co=f5f7f2&amp;cl=c9ddb2&amp;ct=3f5134&amp;w=a"></div>
     </section>
